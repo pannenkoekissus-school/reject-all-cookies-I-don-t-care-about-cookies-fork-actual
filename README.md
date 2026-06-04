@@ -1,4 +1,4 @@
-#NOTE
+# NOTE
 This repo is a fork of a fork. Below is the readme of the fork. This fork is edited to always click on reject. 
 
 
