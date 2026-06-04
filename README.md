@@ -1,3 +1,7 @@
+#NOTE
+This repo is a fork of a fork. Below is the readme of the fork. This fork is edited to always click on reject. 
+
+
 <div align="center">
 
 <img src="src/icons/128.png" />
@@ -16,7 +20,7 @@
 
 ## Why fork?
 
-This extension has been acquired by _**[Avast](https://en.wikipedia.org/wiki/Avast)**_ (which itself has been acquired by _[Gen Digital Inc.](https://en.wikipedia.org/wiki/Gen_Digital)_, a large tech conglomerate) and I simply don't trust Avast with my data. Additionally, having it on GitHub allows us to improve the code and add support for websites faster.
+This extension has been acquired by _**[Avast](https://en.wikipedia.org/wiki/Avast)**_ (which itself has been acquired by _[Gen Digital Inc.](https://en.wikipedia.org/wiki/Gen_Digital)_, a large tech conglomerate) and I simply don't trust Avast with my data. Additionally, having it on GitHub allows us to improve the code and add support for websites faster. 
 
 ## Download & Install
 
