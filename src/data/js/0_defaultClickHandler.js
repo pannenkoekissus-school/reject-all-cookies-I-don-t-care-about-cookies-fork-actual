@@ -505,9 +505,47 @@
 		.wcc-consent-container .wcc-btn-reject',
   ];
 
-  // Search loop function
+  function isAcceptAllLike(element) {
+    if (!element) {
+      return false;
+    }
 
-  const searchGroupsLength = searchGroups.length;
+    const text = (
+      (element.innerText || element.textContent || "") +
+      " " +
+      (element.value || "") +
+      " " +
+      (element.title || element.getAttribute("aria-label") || "")
+    )
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+
+    const attrs = (
+      (element.id || "") +
+      " " +
+      (element.className || "") +
+      " " +
+      (element.getAttribute("aria-label") || "") +
+      " " +
+      (element.getAttribute("data-testid") || "")
+    ).toLowerCase();
+
+    if (/accept[-_ ]?all|agree[-_ ]?all|allow[-_ ]?all|accepts? all|agree to all|consent to all|yes.*all|allow.*cookies|accept.*cookies|agree.*cookies|ok.*all|okay.*all/.test(text + " " + attrs)) {
+      return true;
+    }
+
+    if (/\b(accept|agree|yes|ok|okay|allow|confirm)\b/.test(text) && !/\b(necessary|essential|required|only|functional|without consent|dismiss|close|reject|decline|deny|save.*preferences|save.*settings|save.*selection|keep.*necessary|accept.*necessary|accept.*essential|accept.*required)\b/.test(text)) {
+      return true;
+    }
+
+    if (/accept[-_ ]?all|agree[-_ ]?all|allow[-_ ]?all/.test(attrs)) {
+      return true;
+    }
+
+    return false;
+  }
+
   const searchPairsKeys = Object.keys(searchPairs);
   const searchPairsJoinedKeys = searchPairsKeys.join(",");
   let timeoutDuration = 0;
@@ -559,7 +597,11 @@
       document
         .querySelectorAll(searchGroups[counter % searchGroupsLength])
         .forEach(function (element) {
-          if (element.click && !element.classList.contains("idcac")) {
+          if (
+            element.click &&
+            !element.classList.contains("idcac") &&
+            !isAcceptAllLike(element)
+          ) {
             element.classList.add("idcac");
 
             if (typeof chrome == "object" && chrome.runtime) {
